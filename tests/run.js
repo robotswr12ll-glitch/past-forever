@@ -661,7 +661,7 @@ is(out('x = 3 % 2\nshow x'), "stopped: line 1: % isn't a mark here. Write  3 mod
   const typo = run([path.join(__dirname, '..', 'examples', 'graham.txt'), '--wy']);
   is(typo.status, 1, 'cli: an unknown flag exits 1');
   is(typo.stdout, '', 'cli: an unknown flag runs nothing');
-  is(typo.stderr, "I don't know the flag --wy. Try --why, --json, --set name=7 or --wav song.wav\n", 'cli: an unknown flag gets one plain line');
+    is(typo.stderr, "I don't know the flag --wy. Try --why, --json, --version, --set name=7 or --wav song.wav\n", 'cli: an unknown flag gets one plain line');
   const help = run(['--help']);
   is(help.status, 0, 'cli: --help exits 0');
   has(help.stdout, 'use: node cli.js program.forever', 'cli: --help prints the usage');
@@ -685,6 +685,19 @@ is(out('x = 3 % 2\nshow x'), "stopped: line 1: % isn't a mark here. Write  3 mod
   has(gitHelp.stdout, 'use: node cli.js program.forever', 'cli: a clone at node_modules/past-forever (has .git) still says node cli.js');
   fs.rmSync(tmp, { recursive: true, force: true });
 }
+// #204: --version and -v print the version from package.json and exit 0
+{
+  const cp = require('child_process'), cli = path.join(__dirname, '..', 'cli.js');
+  const version = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'package.json'), 'utf8')).version;
+  const run = (args) => cp.spawnSync(process.execPath, [cli, ...args], { encoding: 'utf8' });
+  const long = run(['--version']);
+  is(long.status, 0, 'cli: --version exits 0');
+  is(long.stdout, 'past-forever ' + version + '\n', 'cli: --version prints the version from package.json');
+  const short = run(['-v']);
+  is(short.status, 0, 'cli: -v exits 0');
+  is(short.stdout, 'past-forever ' + version + '\n', 'cli: -v prints the version too');
+  has(run(['--help']).stdout, '--version', 'cli: --help names --version');
+}
 
 // npm package: what `npx past-forever` installs must hold everything cli.js needs, and be publishable
 {
@@ -695,6 +708,7 @@ is(out('x = 3 % 2\nshow x'), "stopped: line 1: % isn't a mark here. Write  3 mod
   const local = fs.readFileSync(path.join(__dirname, '..', 'cli.js'), 'utf8').match(/require\('\.\/[^']+'\)/g) || [];
   for (const r of local) {
     const file = r.slice(11, -2);
+    if (file === 'package.json') continue; // npm always ships package.json; it is never listed in files
     is(pkg.files.some(f => f === file || (f.endsWith('/') && file.startsWith(f))), true, 'package.json: files ships ' + file + ', which cli.js needs');
   }
   is(pkg.files.includes('examples/'), true, 'package.json: files ships the examples');
