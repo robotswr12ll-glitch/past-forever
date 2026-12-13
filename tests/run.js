@@ -87,6 +87,24 @@ is(ex('elevenths.txt'), [
   '…181818181819  (this is 9/11)',
   '…090909090910  (this is 10/11)',
 ].join('\n'), 'elevenths 1/11 through 10/11, side by side');
+is(ex('seventeenths.txt'), [
+  '…764705882353  (this is 1/17)',
+  '…529411764706  (this is 2/17)',
+  '…294117647059  (this is 3/17)',
+  '…058823529412  (this is 4/17)',
+  '…823529411765  (this is 5/17)',
+  '…588235294118  (this is 6/17)',
+  '…352941176471  (this is 7/17)',
+  '…117647058824  (this is 8/17)',
+  '…882352941177  (this is 9/17)',
+  '…647058823530  (this is 10/17)',
+  '…411764705883  (this is 11/17)',
+  '…176470588236  (this is 12/17)',
+  '…941176470589  (this is 13/17)',
+  '…705882352942  (this is 14/17)',
+  '…470588235295  (this is 15/17)',
+  '…235294117648  (this is 16/17)',
+].join('\n'), 'seventeenths 1/17 through 16/17, side by side');
 is(out('x = 7\nforever: x = x mod 5\nshow x'), '2', 'settles by standing still');
 is(out('x = 5\nforever: x = x × x\ny = x × 2\nshow y = x + x\nshow x × x × x = x\nshow x = 5\nshow (1 − x) × (1 − x) = 1 − x\nshow x × (1 − x)'), 'yes  (proved)\nyes  (proved)\nno  (proved)\nyes  (proved)\n0', 'algebra with the endless number');
 is(out('x = 5  y = 0\nforever: x = x × x   y = x + 1\nshow y × y = 3 × y − 2'), 'yes  (proved)', 'a name remade from a settling one');

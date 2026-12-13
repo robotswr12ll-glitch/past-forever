@@ -1,0 +1,17 @@
+# Seventeenths side by side: 1/17 through 16/17 all repeat a sixteen-digit block to the left, each with its own last digit.
+show 1 / 17
+show 2 / 17
+show 3 / 17
+show 4 / 17
+show 5 / 17
+show 6 / 17
+show 7 / 17
+show 8 / 17
+show 9 / 17
+show 10 / 17
+show 11 / 17
+show 12 / 17
+show 13 / 17
+show 14 / 17
+show 15 / 17
+show 16 / 17
