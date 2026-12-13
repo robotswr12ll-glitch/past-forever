@@ -45,8 +45,23 @@ as a close cousin of one that is there.
        print(k, len(seen) - seen[x])
    # 1 for 9 digits, then 5, then 25
    ```
+3. **The record liars of `x = x ^ 8 + c`.** 1, 8, 58, 96, 113, 1191, 32441, 423066, … The same idea with
+   8th powers, and a different list again ([liars/records8.txt](liars/records8.txt), to 25 digits of calm).
+   c = 1191 comes round every 2 steps for 7 digits, then every 10, 50, 250: from the 8th digit it's wild.
+   Found by robotswr12ll-glitch with [liars/powers.py](liars/powers.py); tests/powers.py re-checks the list
+   against a brute force below 1,000,000 and in base 10. Not in the OEIS. (December 2026)
 
-3. **Endless sums of squared factorials that come out whole.** For each power m from 2 up there is exactly one
+   ```python
+   c = 1191
+   for k in range(1, 12):
+       m, x, seen = 10**k, 0, {}
+       while x not in seen:
+           seen[x] = len(seen); x = (x**8 + c) % m
+       print(k, len(seen) - seen[x])
+   # 2 for 7 digits, then 10, 50, 250: from the 8th digit it's wild
+   ```
+
+4. **Endless sums of squared factorials that come out whole.** For each power m from 2 up there is exactly one
    pair of whole numbers a, b that makes the endless sum of (k^m + a·k + b) × (k!)² come out as a plain whole number.
    Past Forever finds that number on its own, by looking for what stays the same on every step. The numbers go
    −1, 3, −7, 18, −55, 186, −661, … (m = 2, 3, 4, …). Known ground: the a list and the b list are already in the

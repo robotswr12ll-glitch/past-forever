@@ -4,6 +4,8 @@
 
 1. The 4th-power record liars from liars/powers.py match a brute force over every c below 4,000,000, and every line
    of liars/records4.txt up to 150 digits of calm is right in base 10 (calm for exactly that many digits).
+1b. The 8th-power record liars from liars/powers.py match a brute force over every c below 1,000,000, and every line
+   of liars/records8.txt is right in base 10.
 2. 6th powers: every c below 15,625 either goes wild by its 3rd digit or stays calm for all 7 digits we look at.
 3. 10th powers: no c below 3,125 goes wild in 7 digits.
 4. The table: which even powers up to 26 can lie, as liars/README.md says.
@@ -66,6 +68,29 @@ for calm, c in rows:
     got = calm_digits(c, 4, calm + 1)
     if got != calm:
         fail('records4.txt:', c, 'is calm for', got, 'digits, not', calm)
+
+# 1b. 8th powers: brute force records below 1,000,000 (c ending in 0, 4, 5 or 9 can't go wild: same reason as 4th powers)
+best, brute = 0, []
+for c in range(1, 1000000):
+    if c % 5 in (0, 4):
+        continue
+    k = calm_digits(c, 8, 12)
+    if k > best:
+        best = k
+        brute.append((k, c))
+fast = [r for r in powers.records(8, 25) if r[1] < 1000000]
+if [c for _, c in brute] != [c for _, c in fast] or [k for k, _ in brute] != [k for k, _ in fast]:
+    fail('8th-power records below 1,000,000:', brute, 'vs', fast)
+rows8 = [tuple(map(int, line.split())) for line in (ROOT / 'liars' / 'records8.txt').read_text(encoding='utf-8').splitlines()
+         if line and not line.startswith('#')]
+if rows8[:len(fast)] != fast:
+    fail('liars/records8.txt does not start with the brute-force records', rows8[:len(fast)], fast)
+for calm, c in rows8:
+    if calm > 1000:
+        break
+    got = calm_digits(c, 8, calm + 1)
+    if got != calm:
+        fail('records8.txt:', c, 'is calm for', got, 'digits, not', calm)
 
 # 2. 6th powers: wild by the 3rd digit, or calm all the way (7 digits)
 for c in range(15625):
@@ -135,4 +160,4 @@ for k, S in powers.calm_sets(2, 40):
 if bad:
     print(bad, 'wrong')
     sys.exit(1)
-print('ok: 4th-power records match a brute force below 4,000,000, records4.txt checked to 150 digits, 6th and 10th powers as said, table of 13 powers, the two loners to depth 60, squares 5 + 5 + 25 + 25')
+print('ok: 4th-power records match a brute force below 4,000,000, records4.txt checked to 150 digits, 8th-power records match a brute force below 1,000,000 and records8.txt is right in base 10, 6th and 10th powers as said, table of 13 powers, the two loners to depth 60, squares 5 + 5 + 25 + 25')

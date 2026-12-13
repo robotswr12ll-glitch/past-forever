@@ -1,0 +1,23 @@
+# The record liars of x = x ^ 8 + c, starting from x = 0.
+# Each line: how many digits it stays calm for, then c. Each c is the smallest positive c that stays calm that long,
+# and calm for more digits than every smaller c. Found by liars/powers.py (python3 liars/powers.py 8 25, seconds);
+# tests/powers.py re-checks them against a brute force and in base 10.
+2 1
+3 8
+4 58
+5 96
+6 113
+7 1191
+9 32441
+11 423066
+12 19255096
+13 68083221
+14 78548066
+15 2657405308
+16 11542692596
+18 84307063691
+19 847246516816
+20 2562493818863
+21 40709466475113
+22 137310126676971
+24 231444329756363
