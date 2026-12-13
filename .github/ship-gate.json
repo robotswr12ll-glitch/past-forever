@@ -63,6 +63,12 @@
       "check": "contrast",
       "match": "contrast 1.1:1",
       "why": "A false read on code tokens: the gate's page styles code as #1f2328 on #f6f8fa (about 15:1), the same block as the English README, which tests/run.js keeps byte-identical. The Chinese text wraps the phone page differently, so the background sampler lands on neighboring glyphs. PF PR 188, 12-11."
+    },
+    {
+      "page": "README",
+      "check": "contrast",
+      "match": "td > a > sub > b",
+      "why": "A false read on contributor names in the All Contributors table (CI flagged Mugunth007 at 3.4:1). Each name is link blue (#0969da) on the white cell, about 4.6:1 or more; Mugunth007 has the only dark avatar, and on CI's phone render the background sampler catches it. The same gate run locally on the same head finds no new problem, and its phone screenshot shows blue on white. PF PR 201, 12-12."
     }
   ],
   "_why_min_image_text_px": "9 px is the OCR line height of 12 px text (measured 12-11: 12 px text reads 9 to 11.5). The old 7 let 9 px text through. CH 12-11: no one should have to squint."

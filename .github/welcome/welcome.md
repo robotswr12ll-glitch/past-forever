@@ -7,7 +7,7 @@ Past Forever is a small language where a loop can run forever and the program ca
 ### What's new
 
 - {{siege}}
-- **{{contributors}} besides me have landed PRs in Past Forever.** {{newest_contributor}}
+- **{{contributors}} besides me have landed PRs in Past Forever.** {{newest_contributor}} [Everyone](https://github.com/connabyss/past-forever/blob/main/CONTRIBUTORS.md).
 - **Latest release:** {{release}}. [On npm](https://www.npmjs.com/package/past-forever).
 
 ### Grab one (open, nobody on it yet)

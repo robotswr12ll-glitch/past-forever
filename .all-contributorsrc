@@ -1,0 +1,66 @@
+{
+  "projectName": "past-forever",
+  "projectOwner": "connabyss",
+  "repoType": "github",
+  "repoHost": "https://github.com",
+  "files": [
+    "CONTRIBUTORS.md",
+    "README.md"
+  ],
+  "imageSize": 80,
+  "commit": false,
+  "commitConvention": "none",
+  "contributorsPerLine": 6,
+  "linkToUsage": false,
+  "contributors": [
+    {
+      "login": "daocuong11",
+      "name": "daocuong11",
+      "avatar_url": "https://avatars.githubusercontent.com/u/29220969?v=4",
+      "profile": "https://github.com/daocuong11",
+      "contributions": [
+        "code"
+      ]
+    },
+    {
+      "login": "Mugunth007",
+      "name": "Mugunth007",
+      "avatar_url": "https://avatars.githubusercontent.com/u/81457130?v=4",
+      "profile": "https://github.com/Mugunth007",
+      "contributions": [
+        "code"
+      ]
+    },
+    {
+      "login": "mamoun123121314",
+      "name": "mamoun123121314",
+      "avatar_url": "https://avatars.githubusercontent.com/u/208660173?v=4",
+      "profile": "https://github.com/mamoun123121314",
+      "contributions": [
+        "code",
+        "doc"
+      ]
+    },
+    {
+      "login": "200msEthan",
+      "name": "200msEthan",
+      "avatar_url": "https://avatars.githubusercontent.com/u/73640357?v=4",
+      "profile": "https://github.com/200msEthan",
+      "contributions": [
+        "code",
+        "doc",
+        "example"
+      ]
+    },
+    {
+      "login": "baditra-ops",
+      "name": "baditra-ops",
+      "avatar_url": "https://avatars.githubusercontent.com/u/246615063?v=4",
+      "profile": "https://github.com/baditra-ops",
+      "contributions": [
+        "example",
+        "test"
+      ]
+    }
+  ]
+}
