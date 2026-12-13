@@ -1,0 +1,56 @@
+name: Bug
+description: Past Forever crashed, hung, or printed something confusing. A wrong "proved" goes in Break it instead.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: "Did it say `proved` (or `settles`, `never settles`) and it's wrong? That's a win for you: use the [Break it form](https://github.com/connabyss/past-forever/issues/new?template=break-it.yml) so it goes in the Hall of Fame."
+  - type: textarea
+    id: program
+    attributes:
+      label: The program
+      description: The smallest program that shows it. It shows as plain text.
+      placeholder: |
+        x = 0
+        forever: x = x × x + 1
+        show x
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: ran
+    attributes:
+      label: What you ran
+      description: The command, or "playground" if it was in the browser.
+      placeholder: npx past-forever bug.forever --why
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: output
+    attributes:
+      label: What it printed
+      description: Paste the output or the error.
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+      placeholder: One or two sentences.
+    validations:
+      required: true
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where it ran
+      options: [Command line (node cli.js or npx), The playground in a browser, The MCP server (node mcp.js), Other]
+    validations:
+      required: true
+  - type: input
+    id: system
+    attributes:
+      label: Your system
+      description: Operating system, plus the Node version (`node --version`) or the browser.
+      placeholder: Windows 11, Node 22

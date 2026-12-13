@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "If Past Forever helped your work, you can cite it like this."
+title: "Past Forever: a language for loops that never end, which proves where their last digits end up"
+type: software
+authors:
+  - alias: connabyss
+repository-code: "https://github.com/connabyss/past-forever"
+url: "https://www.npmjs.com/package/past-forever"
+license: MIT
+keywords:
+  - programming language
+  - 10-adic numbers
+  - p-adic
+  - esoteric language
+  - number theory

@@ -1,6 +1,6 @@
 # Contributing to Past Forever
 
-Thanks for wanting to help. Past Forever is small on purpose, so the best changes are small and careful too.
+Thanks for wanting to help. Past Forever is small on purpose, so the best changes are small and careful too. Please be kind: see the [Code of Conduct](CODE_OF_CONDUCT.md).
 
 ## Your first PR in 10 minutes
 

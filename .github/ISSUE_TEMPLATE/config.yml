@@ -1,1 +1,8 @@
 blank_issues_enabled: true
+contact_links:
+  - name: Questions and ideas
+    url: https://github.com/connabyss/past-forever/discussions
+    about: Ask how to write a loop, share an odd answer you found, or suggest something new.
+  - name: Read the guide
+    url: https://github.com/connabyss/past-forever/blob/main/GUIDE.md
+    about: The whole language, step by step, with what each program prints.
