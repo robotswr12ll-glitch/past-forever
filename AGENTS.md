@@ -66,8 +66,7 @@ Read [CONTRIBUTING.md](CONTRIBUTING.md) first. It applies to you too.
   again, and commit the result.
 - Stuck on the language? Comment `/pf` followed by your question on the issue. A local Past Forever bot
   (`night-clerk-bite[bot]`, "Past Forever bot") replies with a program it ran through `node cli.js`. Check its
-  answer yourself: it can be wrong. On a pull request that changes `examples/*.txt` it also lists what each
-  example prints.
+  answer yourself: it can be wrong.
 - After you open the pull request, read every bot comment, not just the first one: CI and CodeRabbit (its full
   review can land minutes after its first pass). Fix what's real or reply saying why not. Push your fixes in one
   commit, not a drip of small ones.

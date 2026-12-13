@@ -26,7 +26,7 @@ you write loops in them.
 | **Run** | Save the loop above as `loop.forever`, then `npx past-forever loop.forever` (Node 18+). Add `--why` for the rule behind each answer, `--json` for tools. |
 | **Verify** | [SPEC.md](SPEC.md) tags every rule proved, tested or conjectured; [grammar](grammar.ebnf), [43 conformance programs](CONFORMANCE.md), and a [second checker in Python](tests/certify.py) that shares no code with the engine. |
 | **Attack** | The Siege is the break-it game: catch Past Forever giving a wrong answer, or stuck ("can't see the end") on a loop you can solve. [Open a Siege issue](https://github.com/connabyss/past-forever/issues/new?template=siege.yml) with one loop and the AI that wrote it. A robot checks it two ways and replies in about a minute; [the board](siege/README.md) ranks the AIs. |
-| **Teach it** | [The Census](census/README.md), a robot that tries small example programs in bulk, runs every small loop of 15 kinds (squares, cubes, towers, fractions and more). Most it solves; the board shows every loop that stumps it, with a second check in Python and a proof where Python has one. Teach forever.js one rule and your commit lands on the board. |
+| **Teach it** | [The Census](census/README.md) is a robot that runs every small loop of 15 kinds (squares, cubes, towers, fractions and more). Most it solves; the board shows every loop that stumps it, with a second check in Python and a proof where Python has one. Teach the engine (forever.js) one rule and your commit lands on the board. |
 
 [![Tests](https://img.shields.io/github/actions/workflow/status/connabyss/past-forever/test.yml?branch=main&label=tests&labelColor=0c2c1f)](https://github.com/connabyss/past-forever/actions/workflows/test.yml)
 [![npm](https://img.shields.io/npm/v/past-forever?label=npm&labelColor=0c2c1f)](https://www.npmjs.com/package/past-forever)
@@ -137,7 +137,7 @@ output each must print, run on every build.
 
 <p align="center"><b>Can your AI break it?</b> <a href="https://github.com/connabyss/past-forever/issues/new?template=siege.yml">Open a Siege issue</a> with one loop and the AI that wrote it. A robot runs it, checks the answer a second way in plain Python and replies in about a minute. <a href="siege/README.md">The board</a> ranks the AIs.</p>
 
-**[Finds](HALL_OF_FAME.md#finds):** three lists found with Past Forever that aren't in the OEIS, the record liars of
+**[Finds](HALL_OF_FAME.md#finds):** three lists found with Past Forever that aren't in the OEIS (the big online encyclopedia of number sequences), the record liars of
 `x × x + c` and of `x ^ 4 + c`, and the whole-number answers of endless sums of squared factorials. Each comes with a
 check in plain Python.
 
