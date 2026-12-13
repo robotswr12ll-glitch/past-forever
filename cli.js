@@ -9,8 +9,13 @@ const path = require('path'), here = __dirname.split(/[\\/]/);
 const npmCopy = !fs.existsSync(path.join(__dirname, '.git')) && (path.basename(process.argv[1] || '') !== 'cli.js' ||
   (here[here.length - 1] === 'past-forever' && here[here.length - 2] === 'node_modules'));
 const cmd = npmCopy ? 'past-forever' : 'node cli.js', prog = 'program.forever';
-const usage = 'use: ' + cmd + ' ' + prog + ' [--why] [--json] [--wav song.wav] [--set name=7 ...]\n     ' + cmd + ' - [--why] [--json]   (reads the program from stdin)\n     --json prints one JSON object: {"lines": [{"text", "why", "sing"?}], "error"}\n     --set fans=41 gives the program\'s  input fans  its number (a whole number, yes or no)';
+const usage = 'use: ' + cmd + ' ' + prog + ' [--why] [--json] [--version] [--wav song.wav] [--set name=7 ...]\n     ' + cmd + ' - [--why] [--json]   (reads the program from stdin)\n     --json prints one JSON object: {"lines": [{"text", "why", "sing"?}], "error"}\n     --set fans=41 gives the program\'s  input fans  its number (a whole number, yes or no)';
 if (args.includes('--help') || args.includes('-h')) { console.log(usage); process.exit(0); }
+
+if (args.includes('--version') || args.includes('-v')) {
+  console.log('past-forever ' + require('./package.json').version);
+  process.exit(0);
+}
 const wi = args.indexOf('--wav'), wavOut = wi >= 0 ? args[wi + 1] : null;
 // --set name=value, as many as the program has inputs; the values right after --set are not flags or the file
 const setAt = new Set(), inputs = Object.create(null);   // no prototype, so a name like __proto__ is just a name
@@ -21,8 +26,8 @@ for (let i = 0; i < args.length; i++) if (args[i] === '--set') {
   inputs[m[1]] = m[2]; setAt.add(i + 1);
 }
 // #35: a mistyped flag stops with one plain line instead of being ignored
-const unknown = args.find((a, i) => a.startsWith('-') && a !== '-' && a !== '--why' && a !== '--json' && a !== '--wav' && a !== '--set' && !setAt.has(i) && !(wi >= 0 && i === wi + 1));
-if (unknown) { console.error("I don't know the flag " + unknown + '. Try --why, --json, --set name=7 or --wav song.wav'); process.exit(1); }
+const unknown = args.find((a, i) => a.startsWith('-') && a !== '-' && a !== '--why' && a !== '--json' && a !== '--version' && a !== '--wav' && a !== '--set' && !setAt.has(i) && !(wi >= 0 && i === wi + 1));
+if (unknown) { console.error("I don't know the flag " + unknown + '. Try --why, --json, --version, --set name=7 or --wav song.wav'); process.exit(1); }
 const file = args.find((a, i) => (a === '-' || !a.startsWith('-')) && !setAt.has(i) && !(wi >= 0 && i === wi + 1));
 if (!file || (wi >= 0 && !wavOut)) { console.log(usage); process.exit(1); }
 // #48: --json is for programs that read the answer; a .wav file is for people, so the two don't mix
